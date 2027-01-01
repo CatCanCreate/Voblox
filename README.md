@@ -146,3 +146,14 @@ Voblox/
 ## Лицензия
 
 Код проекта — [MIT](LICENSE). Сторонние компоненты — в [NOTICE.md](NOTICE.md).
+
+
+## Rocore — чит (ESP + aimbot)
+
+Скрипт: `scripts/Rocore_124079485347539.lua` (placeId `124079485347539`).
+
+- **ESP:** рамка, HP-бар, имя + дистанция, линия к цели, точка головы; цвета по команде.
+- **Aimbot:** удержание `V` или `ПКМ` — наводит камеру на ближайшую к прицелу цель (голова/Torso), с FOV-кругом, плавностью (`Smooth`) и предсказанием движения (`AssemblyLinearVelocity`).
+- **Команды:** `RightShift` — вкл/выкл ESP, `V`/ПКМ — aimbot (удерживать), `F` — FOV-круг.
+- **Режимы:** авто-детект `TEAM` (ALPHA/BRAVO) и **FFA («все против всех»)**: если команд нет, все в одной команде или `LP.Team == nil`, team-check автоматически отключается и все цели считаются врагами.
+- Настройки в начале файла: `CFG.Fov`, `CFG.Smooth`, `CFG.MaxDist`, `CFG.Prediction`, `CFG.BulletSpeed`, `CFG.WallCheck`, `CFG.ForceFfa`.
