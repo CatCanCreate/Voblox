@@ -153,7 +153,8 @@ Voblox/
 Скрипт: `scripts/Rocore_124079485347539.lua` (placeId `124079485347539`).
 
 - **ESP:** рамка, HP-бар, имя + дистанция, линия к цели, точка головы; цвета по команде.
-- **Aimbot:** удержание `V` или `ПКМ` — наводит камеру на ближайшую к прицелу цель (голова/Torso), с FOV-кругом, плавностью (`Smooth`) и предсказанием движения (`AssemblyLinearVelocity`).
+- **Aimbot:** удержание `V` или `ПКМ` — мгновенно наводит камеру на ближайшую к прицелу цель (Head/Torso), с FOV-кругом, предсказанием движения (`AssemblyLinearVelocity`).
+- **Silent aim / rage:** при выстреле (ЛКМ) хук `WeaponControlService.muzzleCFrame` подменяет `muzzleCFrame` на `CFrame.lookAt(muzzle.Position, цель)` — серверный выстрел уходит точно в цель без движения камеры; `Ballistics.spread` обнуляется (`NoSpread = true`), поэтому разброс не мешает. Работает в паре с aimbot и без него.
 - **Команды:** `RightShift` — вкл/выкл ESP, `V`/ПКМ — aimbot (удерживать), `F` — FOV-круг.
 - **Режимы:** авто-детект `TEAM` (ALPHA/BRAVO) и **FFA («все против всех»)**: если команд нет, все в одной команде или `LP.Team == nil`, team-check автоматически отключается и все цели считаются врагами.
-- Настройки в начале файла: `CFG.Fov`, `CFG.Smooth`, `CFG.MaxDist`, `CFG.Prediction`, `CFG.BulletSpeed`, `CFG.WallCheck`, `CFG.ForceFfa`.
+- Настройки в начале файла: `CFG.Fov`, `CFG.Smooth`, `CFG.MaxDist`, `CFG.Prediction`, `CFG.BulletSpeed`, `CFG.WallCheck`, `CFG.SilentAim`, `CFG.SilentAimFov`, `CFG.NoSpread`, `CFG.ForceFfa`. По умолчанию `Smooth=1.0` (rage-снап), `SilentAim=true`, `NoSpread=true`.
