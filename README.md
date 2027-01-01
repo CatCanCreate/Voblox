@@ -33,7 +33,7 @@
 3. Нажми **«Выбрать .lua файл…»** и выбери скрипт (по умолчанию подставляется самый свежий изменённый `.lua` из `scripts/`).
 4. Нажми **«Внедрить»**.
 5. Дождись в игре/логе `[Voblox] gate ready: press Insert` (в VoxelWars это происходит при старте матча), затем нажми **Insert** — скрипт запустится.
-6. Для VoxelWars-скрипта: `Q` — aim/FOV, `RightShift` — ESP, `B` — магазин игры (не ломается).
+6. Для VoxelWars-скрипта: `RightShift` — ESP, `Q` — aimbot вкл/выкл, `V` — aimbot (удерживать), `F` — FOV-круг; `B` — магазин игры (не ломается).
 
 CLI (без GUI):
 
@@ -165,6 +165,18 @@ Voblox/
 
 Код проекта — [MIT](LICENSE). Сторонние компоненты — в [NOTICE.md](NOTICE.md).
 
+
+## VoxelWars — чит (ESP + ближайший aimbot + silent aim)
+
+Скрипт: `scripts/VoxelWars_78884249003161.lua` (placeId `78884249003161`). Порт rage-чита Rocore на движок VoxelWars: хуки `GunRecoil.spreadDir`, `Ballistics.trace`, `HitPredict.fly`.
+
+- **ESP:** рамка, HP-бар, имя + дистанция, линия к цели, точка головы; боты оранжевые.
+- **Aimbot:** `Q` — вкл/выкл, `V` (удерживать) — всегда ближайшая видимая цель по 3D-дистанции, мгновенный снап (`Smooth = 1.0`), предсказание скорости/пинга.
+- **Silent aim / no-spread:** выстрел перенаправляется в ближайшую видимую цель без разброса.
+- **Проверка стен:** `WallCheck = true`, `workspace:Raycast`; непрозрачные стены блокируют выстрел, даже если `CanCollide = false`.
+- **TEAM / FFA:** авто-детект по командам игроков/ботов; боты из `BotRigs`, союзники игнорируются.
+- **Клавиши:** `RightShift` — ESP, `Q` — aimbot вкл/выкл, `V` — aimbot (удерживать), `F` — FOV-круг; `B` — магазин игры, не затрагивается.
+- Настройки в `CFG`: `Fov`, `Smooth`, `MaxDist`, `BulletSpeed`, `Prediction`, `WallCheck`, `SilentAim`, `NoSpread`, `UseRmb`, `ForceFfa`, `IncludeBots`.
 
 ## Rocore — чит (ESP + aimbot)
 
