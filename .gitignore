@@ -1,0 +1,86 @@
+# ============================================================
+# Local development / build artifacts
+# ============================================================
+
+# CMake / MSVC build trees
+/build/
+/build-*/
+/cmake-build-*/
+out/
+/out-*/
+/CMakeCache.txt
+/CMakeFiles/
+/CMakeUserPresets.json
+/compile_commands.json
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.vcproj
+*.obj
+*.o
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.exp
+*.lib
+*.a
+*.res
+*.rc.res
+*.tlog
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+
+# Binaries (keep only vendored runtime DLLs)
+*.exe
+*.dll
+*.so
+*.dylib
+!lib/*.dll
+
+# IDE / editors
+.vs/
+.vscode/
+.idea/
+.cursor/
+.claude/
+.aider*
+*.code-workspace
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local test/temp/output folders
+/tmp/
+/temp/
+/test-output/
+/test-results/
+/artifacts-local/
+/local/
+*.stackdump
+
+# Local environment / secrets / personal files
+.env
+.env.*
+secrets.*
+*.key
+*.pem
+*.pfx
+*.p12
+personal/
+private/
+*_local.*
+*.local.*
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
